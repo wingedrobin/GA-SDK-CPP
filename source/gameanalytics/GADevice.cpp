@@ -23,6 +23,8 @@
 #include "GAUtilities.h"
 #include <string.h>
 #include <stdio.h>
+#include "tchar.h"
+#include <iostream>
 #if USE_UWP
 #include <Windows.h>
 #include <sstream>
@@ -414,7 +416,11 @@ namespace gameanalytics
                                 classObject->Release();
                             }
                         }
-                        classObjectEnumerator->Release();
+
+						if (classObjectEnumerator)
+						{
+                        	classObjectEnumerator->Release();
+						}
                     }
                 }
             }
@@ -486,7 +492,7 @@ namespace gameanalytics
             #endif
 
                 snprintf(GADevice::_deviceModel, sizeof(GADevice::_deviceModel), "%s", modelName.c_str());
-                return true;
+                return;
             }
 
             std::cout << "Found device name:" << GADevice::_deviceModel;
@@ -554,9 +560,17 @@ namespace gameanalytics
                             if (uReturn != 0) {
                                 model = getValue(classObject, (LPCWSTR)L"Model");
                             }
-                            classObject->Release();
+
+							if (classObject)
+							{
+                            	classObject->Release();
+							}
                         }
-                        classObjectEnumerator->Release();
+
+						if (classObjectEnumerator)
+						{
+                        	classObjectEnumerator->Release();
+						}
                     }
                 }
             }
@@ -570,7 +584,7 @@ namespace gameanalytics
             CoUninitialize();
 
             snprintf(GADevice::_deviceModel, sizeof(GADevice::_deviceModel), "%s", _com_util::ConvertBSTRToString(model));
-        #elif
+        #else
             return;
         #endif // GA_USE_WBEM_SERVICES
 
