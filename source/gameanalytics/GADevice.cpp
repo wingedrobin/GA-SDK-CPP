@@ -419,7 +419,7 @@ namespace gameanalytics
 
 						if (classObjectEnumerator)
 						{
-                        	classObjectEnumerator->Release();
+                        				classObjectEnumerator->Release();
 						}
                     }
                 }
@@ -563,13 +563,13 @@ namespace gameanalytics
 
 							if (classObject)
 							{
-                            	classObject->Release();
+                            					classObject->Release();
 							}
                         }
 
 						if (classObjectEnumerator)
 						{
-                        	classObjectEnumerator->Release();
+                        				classObjectEnumerator->Release();
 						}
                     }
                 }

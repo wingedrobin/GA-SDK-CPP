@@ -1,5 +1,5 @@
 #!/usr/bin/python
-from install_dependencies import install_dependencies
+# from install_dependencies import install_dependencies
 import config
 import sys
 import getopt
@@ -100,8 +100,8 @@ def main(argv):
     if no_sqlite_src is True:
         installTizen = False
 
-    if build_dependencies is True:
-        install_dependencies(installTizen=installTizen, silent=silent)
+    # if build_dependencies is True:
+    #     install_dependencies(installTizen=installTizen, silent=silent)
 
     if build_target_name is not None:
         build(specific_target=build_target_name, silent=silent,

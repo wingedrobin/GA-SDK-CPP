@@ -1,6 +1,6 @@
 #!/usr/bin/python
 
-# This script extract the neccessary tools from the package folder,
+# This script extract the necessary tools from the package folder,
 # calls cmake to generate project files and builds them
 import os
 import platform
@@ -13,10 +13,10 @@ import shutil
 import fileinput
 
 if platform.system() == 'Windows':
-    from winreg import ConnectRegistry
-    from winreg import HKEY_LOCAL_MACHINE
-    from winreg import OpenKey
-    from winreg import QueryValueEx
+    from _winreg import ConnectRegistry
+    from _winreg import HKEY_LOCAL_MACHINE
+    from _winreg import OpenKey
+    from _winreg import QueryValueEx
 
 if os.name == "nt":
     __CSL = None
@@ -953,6 +953,7 @@ all_targets = {
     'win64-vc140-mt-static': TargetWin('win64-vc140-mt-static', 'Visual Studio 14 2015 Win64'),
     'win64-vc141-shared': TargetWin('win64-vc141-shared', 'Visual Studio 15 2017 Win64'),
     'win64-vc140-shared': TargetWin('win64-vc140-shared', 'Visual Studio 14 2015 Win64'),
+    'win64-vc142-static': TargetWin('win64-vc142-static', 'Visual Studio 16 2019'),
     'uwp-x86-vc140-static': TargetWin10('uwp-x86-vc140-static', 'Visual Studio 16 2019', 'Win32'),
     'uwp-x64-vc140-static': TargetWin10('uwp-x64-vc140-static', 'Visual Studio 16 2019', 'x64'),
     'uwp-arm-vc140-static': TargetWin10('uwp-arm-vc140-static', 'Visual Studio 16 2019', 'ARM'),
@@ -1004,7 +1005,8 @@ available_targets = {
         # 'win32-vc141-shared': all_targets['win32-vc141-shared'],
         'win32-vc140-shared': all_targets['win32-vc140-shared'],
         # 'win32-vc120-shared': all_targets['win32-vc120-shared'],
-        # 'win64-vc141-static': all_targets['win64-vc141-static'],
+        'win64-vc142-static': all_targets['win64-vc142-static'],
+        'win64-vc141-static': all_targets['win64-vc141-static'],
         # 'win64-vc141-mt-static': all_targets['win64-vc141-mt-static'],
         'win64-vc140-static': all_targets['win64-vc140-static'],
         'win64-vc140-static-no-sqlite-src': all_targets['win64-vc140-static-no-sqlite-src'],
@@ -1073,7 +1075,7 @@ def build(target_name, vs, silent=False):
         sys.exit(1)
 
     if platform.system() == 'Windows':
-        if (vs != "2017" or vs != "2019") and 'vc141' in target_name:
+        if (vs != "2017" and vs != "2019") and 'vc141' in target_name:
             print('can only build vc141 target on visual studio 2017 or 2019')
             sys.exit(1)
 
